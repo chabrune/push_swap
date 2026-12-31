@@ -28,7 +28,7 @@ void	ola_pepito(t_stack *a, t_stack *b)
 
 	len = a->len;
 	i = -1;
-	max_index = a->len - 1;
+	max_index = a->len;
 	max_bits = 0;
 	while ((max_index >> max_bits) != 0)
 		max_bits++;
