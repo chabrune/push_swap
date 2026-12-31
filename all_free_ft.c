@@ -38,5 +38,5 @@ void	ft_clean_end(t_stack *a, t_stack *b)
 		free(a->val);
 	if (b->val)
 		free(b->val);
-	exit(1);
+	return ;
 }

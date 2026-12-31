@@ -1,49 +1,14 @@
-# Push_swap - Algorithme de Tri avec Radix Sort
+# Push_swap
 
-Une implémentation efficace de tri de pile utilisant la méthode Radix Sort.
+Le programme reçoit des entiers distincts et écrit les opérations qui permettent de les trier. Les petites piles ont leurs propres routines. Le [tri des séries plus longues](sort_other_and_radix.c) travaille sur les bits des rangs attribués aux valeurs.
 
-## 📝 Description
+## Compiler
 
-Push_swap est un projet d'algorithmie qui consiste à trier des données dans une pile avec un set d'instructions limité, en utilisant deux piles (a et b) et en minimisant le nombre d'opérations.
+Placer les dépôts [libft](https://github.com/chabrune/libft) et [printf](https://github.com/chabrune/printf) à côté de `push_swap`, sous les noms `libft` et `printf`. Avec GCC et Make, lancer les commandes suivantes depuis `push_swap`.
 
-## 🛠️ Instructions Disponibles
-
-| Instruction | Description |
-|-------------|-------------|
-| sa | Swap les 2 premiers éléments de la pile a |
-| sb | Swap les 2 premiers éléments de la pile b |
-| ss | sa et sb simultanément |
-| pa | Push le premier élément de b vers a |
-| pb | Push le premier élément de a vers b |
-| ra | Rotate la pile a (premier devient dernier) |
-| rb | Rotate la pile b (premier devient dernier) |
-| rr | ra et rb simultanément |
-| rra | Reverse rotate pile a (dernier devient premier) |
-| rrb | Reverse rotate pile b (dernier devient premier) |
-| rrr | rra et rrb simultanément |
-
-## ⚡ Algorithme Implémenté
-
-Utilisation de l'algorithme **Radix Sort** pour optimiser le tri :
-- Complexité temporelle : O(n * log n)
-- Approche par tri des bits
-- Particulièrement efficace pour les grands ensembles de données
-
-## 📊 Performance
-
-- **100 nombres** : < 700 opérations
-- **500 nombres** : < 5500 opérations
-
-## 🔍 Utilisation
-
-```bash
-./push_swap 2 1 3 6 5 8
+```sh
+make
+./push_swap 3 2 1
 ```
 
-## ⚠️ Gestion d'Erreurs
-- Vérifie les doublons
-- Valide les entiers
-- Gère les overflows
-
----
-*Projet réalisé dans le cadre du cursus de l'école 42*
+Le résultat est une suite d’instructions, une par ligne. `sa` échange les deux premières valeurs de la pile A, `pb` transfère une valeur vers B et `ra` fait tourner la pile A.

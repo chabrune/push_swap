@@ -50,11 +50,8 @@ int	ft_already_sorted(t_stack *a)
 	int	i;
 	int	fopa;
 
+	i = 1;
 	fopa = 0;
-	i = 0;
-	if (a->val[i].index > a->val[i + 1].index)
-		fopa++;
-	i++;
 	while (i < a->len)
 	{
 		if (a->val[i].index < a->val[i - 1].index)
@@ -89,12 +86,16 @@ int	ft_atoi_push_swap(const char *str, t_stack *a, t_stack *b, char **split)
 			sign = -1;
 		i++;
 	}
-	while (str[i] && str[i] >= '0' && str[i] <= '9')
+	if (str[i] < '0' || str[i] > '9')
+		ft_free_total(a, b, split);
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		ret = ret * 10 + (str[i] - 48);
+		ret = ret * 10 + (str[i] - '0');
+		if (ft_entier_max(sign, ret))
+			ft_free_total(a, b, split);
 		i++;
 	}
-	if (ft_entier_max(sign, ret) == 1)
+	if (str[i] != '\0')
 		ft_free_total(a, b, split);
 	return (ret * sign);
 }

@@ -14,8 +14,8 @@
 
 int	main(int argc, char **argv)
 {
-	t_stack	a;
-	t_stack	b;
+	t_stack	a = {0};
+	t_stack	b = {0};
 
 	if (argc >= 2)
 	{
@@ -30,7 +30,10 @@ int	main(int argc, char **argv)
 			ft_free_stack(&a, &b);
 		ft_find_index(&a);
 		if (ft_already_sorted(&a) == 0)
+		{
+			ft_clean_end(&a, &b);
 			return (0);
+		}
 		if (a.len >= 2 && a.len <= 5)
 			ft_len_stack(&a, &b);
 		else

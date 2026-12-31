@@ -12,20 +12,6 @@
 
 #include "push_swap.h"
 
-int	ft_check_int(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if ((str[i] >= 48 && str[i] <= 57) || str[i] == '+' || str[i] == '-')
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
 void	ft_free_split(char **split)
 {
 	int	j;
@@ -46,15 +32,18 @@ int	ft_fill_split(char *str, t_stack *a, t_stack *b)
 	char	**args;
 
 	i = 0;
-	args = ft_split(str, ' ', &a->len);
+	args = ft_split(str, ' ');
+	if (!args)
+		return (1);
+	a->len = 0;
+	while (args[a->len])
+		a->len++;
 	a->val = ft_calloc(sizeof(t_val), a->len);
 	b->val = ft_calloc(sizeof(t_val), a->len);
-	if (!a || !b)
-		return (1);
+	if (!a->val || !b->val || !a->len)
+		ft_free_total(a, b, args);
 	while (args[i])
 	{
-		if (ft_check_int(args[i]) == 1)
-			return (1);
 		a->val[i].value = ft_atoi_push_swap(args[i], a, b, args);
 		a->val[i].index = 1;
 		i++;
@@ -73,7 +62,7 @@ int	ft_fill_arg(char **strs, t_stack *a, t_stack *b, int argc)
 	i = 0;
 	a->val = ft_calloc(sizeof(t_val), argc - 1);
 	b->val = ft_calloc(sizeof(t_val), argc - 1);
-	if (!a || !b)
+	if (!a->val || !b->val)
 		return (1);
 	a->len = argc - 1;
 	while (strs[++i])

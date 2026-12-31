@@ -1,72 +1,39 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: chabrune <charlesbrunet51220@gmail.com>    +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2022/12/13 16:34:11 by chabrune          #+#    #+#              #
-#    Updated: 2023/02/19 15:27:11 by chabrune         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+NAME = push_swap
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -g
+LIBFT_DIR ?= ../libft
+CPPFLAGS += -I$(LIBFT_DIR)
+LIBS = $(LIBFT_DIR)/libft.a
+PRINTF_DIR ?= ../printf
+CPPFLAGS += -I$(PRINTF_DIR)
+LIBS += $(PRINTF_DIR)/libftprintf.a
+SRCS = main.c swap.c push.c reverse_rotate.c rotate.c error_and_fill.c sort_five.c sort_four.c sort_other_and_radix.c utils.c all_free_ft.c
+OBJS = $(SRCS:.c=.o)
 
+all: $(NAME)
 
+$(NAME): $(OBJS) $(LIBS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $@
 
-#######################################################
-###### ARGUMENTS
+$(OBJS): push_swap.h
 
-NAME    	=       push_swap
-CFLAGS  	=       -Wextra -Wall -Werror -g3
-CC      	=       gcc
-RM      	=       rm -rf
-FT_PRINTF 	=		"/Users/chabrune/Desktop/42-school/ft_printf/libftprintf.a"
-LIBFT		=		"/Users/chabrune/Desktop/42-school/libft/libft.a"
-OBJS    	=       $(SRCS:.c=.o)
+$(LIBFT_DIR)/libft.a: FORCE
+	$(MAKE) -C $(LIBFT_DIR)
 
-#######################################################
-###### SOURCES
+$(PRINTF_DIR)/libftprintf.a: FORCE
+	$(MAKE) -C $(PRINTF_DIR)
 
-SRCS       	=	swap.c \
-				main.c \
-				push.c \
-				reverse_rotate.c \
-				rotate.c \
-				error_and_fill.c \
-				sort_five.c \
-				sort_four.c \
-				sort_other_and_radix.c \
-				utils.c \
-				all_free_ft.c
-
-
-#######################################################
-###### RULES
-
-.c.o:
-			gcc ${CFLAGS} -c $< -o $(<:.c=.o)
-
-all:		${NAME}
-
-${NAME}:	${OBJS}
-			${MAKE} -C /Users/chabrune/Desktop/42-school/ft_printf
-			${MAKE} -C /Users/chabrune/Desktop/42-school/libft
-			gcc ${CFLAGS} ${FT_PRINTF} ${LIBFT} ${OBJS} -o ${NAME}
-
-debug:		fclean ${OBJS}
-			${MAKE} -C /Users/chabrune/Desktop/42-school/libft
-			${MAKE} -C /Users/chabrune/Desktop/42-school/ft_printf
-			gcc ${CFLAGS} -fsanitize=address ${FT_PRINTF} ${LIBFT} ${OBJS} -o ${NAME}
+debug:
+	$(MAKE) fclean
+	$(MAKE) CFLAGS="$(CFLAGS) -fsanitize=address"
 
 clean:
-			${RM} ${OBJS}
-			${MAKE} -C /Users/chabrune/Desktop/42-school/ft_printf clean
-			${MAKE} -C /Users/chabrune/Desktop/42-school/libft clean
+	$(RM) $(OBJS)
 
-fclean:		clean
-			${RM} ${NAME}
-			${MAKE} -C /Users/chabrune/Desktop/42-school/ft_printf fclean
-			${MAKE} -C /Users/chabrune/Desktop/42-school/libft fclean
+fclean: clean
+	$(RM) $(NAME)
 
-re:			fclean all
+re: fclean
+	$(MAKE) all
 
-.PHONY:		all clean re fclean
+.PHONY: all clean fclean re debug FORCE
